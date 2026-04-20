@@ -14,7 +14,95 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      analyses: {
+        Row: {
+          ats_issues: Json
+          ats_score: number
+          cosine_score: number
+          created_at: string
+          id: string
+          improvements: Json
+          job_description: string
+          job_title: string
+          match_score: number
+          matched_skills: Json
+          missing_skills: Json
+          resume_id: string
+          strengths: Json
+          summary: string
+          user_id: string
+        }
+        Insert: {
+          ats_issues?: Json
+          ats_score: number
+          cosine_score: number
+          created_at?: string
+          id?: string
+          improvements?: Json
+          job_description: string
+          job_title: string
+          match_score: number
+          matched_skills?: Json
+          missing_skills?: Json
+          resume_id: string
+          strengths?: Json
+          summary?: string
+          user_id: string
+        }
+        Update: {
+          ats_issues?: Json
+          ats_score?: number
+          cosine_score?: number
+          created_at?: string
+          id?: string
+          improvements?: Json
+          job_description?: string
+          job_title?: string
+          match_score?: number
+          matched_skills?: Json
+          missing_skills?: Json
+          resume_id?: string
+          strengths?: Json
+          summary?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analyses_resume_id_fkey"
+            columns: ["resume_id"]
+            isOneToOne: false
+            referencedRelation: "resumes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resumes: {
+        Row: {
+          content: string
+          created_at: string
+          filename: string
+          id: string
+          user_id: string
+          word_count: number
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          filename: string
+          id?: string
+          user_id: string
+          word_count?: number
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          filename?: string
+          id?: string
+          user_id?: string
+          word_count?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
