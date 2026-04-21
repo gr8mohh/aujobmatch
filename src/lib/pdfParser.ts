@@ -1,7 +1,7 @@
-// Browser-side PDF text extraction using pdf.js.
-// Worker is loaded from a CDN URL to avoid bundling issues.
+// Browser-side PDF text extraction using pdf.js legacy build.
+// The legacy build avoids top-level await, which esbuild cannot inline.
 
-import * as pdfjsLib from "pdfjs-dist";
+import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf.mjs";
 
 // Use the CDN worker to keep the bundle slim and avoid Vite worker config.
 pdfjsLib.GlobalWorkerOptions.workerSrc =
