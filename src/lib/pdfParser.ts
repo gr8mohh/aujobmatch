@@ -1,11 +1,10 @@
-// Browser-side PDF text extraction using pdf.js.
-// Worker is loaded from a CDN URL to avoid bundling issues.
+// Browser-side PDF text extraction using pdf.js v3 (no top-level await).
 
 import * as pdfjsLib from "pdfjs-dist";
 
-// Use the CDN worker to keep the bundle slim and avoid Vite worker config.
+// Use the CDN worker matching the installed pdfjs-dist version.
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-  `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js`;
+  `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 export async function extractTextFromPdf(file: File): Promise<string> {
   const buffer = await file.arrayBuffer();
