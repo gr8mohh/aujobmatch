@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Brain, FileSearch, Sparkles, Target, ShieldCheck, ArrowRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const features = [
   { icon: Target, title: "Job Match Score", desc: "Cosine similarity + AI scoring blended into one clear 0–100 number." },
@@ -21,9 +22,12 @@ const Landing = () => {
           </div>
           <span className="text-gradient">ResumeIQ</span>
         </div>
-        <Button asChild variant="ghost">
-          <Link to={user ? "/dashboard" : "/auth"}>{user ? "Open dashboard" : "Sign in"}</Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button asChild variant="ghost">
+            <Link to={user ? "/dashboard" : "/auth"}>{user ? "Open dashboard" : "Sign in"}</Link>
+          </Button>
+        </div>
       </header>
 
       {/* Hero */}
@@ -64,9 +68,6 @@ const Landing = () => {
         </div>
       </section>
 
-      <footer className="container border-t border-border/50 py-8 text-center text-sm text-muted-foreground">
-        Built for graduation project · ResumeIQ
-      </footer>
     </div>
   );
 };
