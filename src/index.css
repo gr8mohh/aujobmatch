@@ -3,35 +3,35 @@
 @tailwind utilities;
 
 /* ============================================
-   ResumeIQ Design System
+   AU JobMatch Design System (Altınbaş University)
    Indigo + cyan accents. Light & dark modes.
    All colors HSL.
    ============================================ */
 
 @layer base {
-  /* Light theme (default) */
+  /* Light theme (default) - Altınbaş University: red, white, navy blue */
   :root {
-    --background: 220 30% 98%;
-    --foreground: 230 25% 12%;
+    --background: 0 0% 100%;
+    --foreground: 220 60% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 230 25% 12%;
+    --card-foreground: 220 60% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 230 25% 12%;
+    --popover-foreground: 220 60% 12%;
 
-    --primary: 250 84% 58%;
-    --primary-foreground: 220 20% 98%;
-    --primary-glow: 260 90% 68%;
+    --primary: 354 78% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 354 85% 60%;
 
-    --secondary: 230 20% 94%;
-    --secondary-foreground: 230 25% 18%;
+    --secondary: 220 30% 95%;
+    --secondary-foreground: 220 60% 18%;
 
-    --muted: 230 20% 95%;
-    --muted-foreground: 230 12% 42%;
+    --muted: 220 20% 95%;
+    --muted-foreground: 220 15% 42%;
 
-    --accent: 188 90% 42%;
-    --accent-foreground: 220 20% 98%;
+    --accent: 220 75% 28%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 75% 55%;
     --destructive-foreground: 220 20% 98%;
@@ -42,30 +42,30 @@
     --warning: 38 92% 50%;
     --warning-foreground: 230 25% 12%;
 
-    --border: 230 18% 88%;
-    --input: 230 18% 90%;
-    --ring: 250 84% 58%;
+    --border: 220 20% 88%;
+    --input: 220 20% 90%;
+    --ring: 354 78% 48%;
 
     --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(250 84% 58%), hsl(280 80% 60%));
-    --gradient-accent: linear-gradient(135deg, hsl(250 84% 58%), hsl(188 90% 45%));
-    --gradient-hero: radial-gradient(ellipse at top, hsl(250 84% 88% / 0.5), transparent 60%),
-                     radial-gradient(ellipse at bottom right, hsl(188 90% 85% / 0.4), transparent 60%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(230 20% 97%));
+    --gradient-primary: linear-gradient(135deg, hsl(354 78% 48%), hsl(354 85% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(354 78% 48%), hsl(220 75% 35%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(354 78% 88% / 0.5), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(220 75% 85% / 0.4), transparent 60%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(220 20% 97%));
 
-    --shadow-glow: 0 0 40px hsl(250 84% 58% / 0.25);
-    --shadow-card: 0 8px 32px hsl(230 30% 70% / 0.18);
-    --shadow-elegant: 0 20px 60px -20px hsl(250 84% 50% / 0.35);
+    --shadow-glow: 0 0 40px hsl(354 78% 48% / 0.25);
+    --shadow-card: 0 8px 32px hsl(220 30% 70% / 0.18);
+    --shadow-elegant: 0 20px 60px -20px hsl(354 78% 45% / 0.35);
 
     --sidebar-background: 220 30% 97%;
-    --sidebar-foreground: 230 25% 18%;
-    --sidebar-primary: 250 84% 58%;
-    --sidebar-primary-foreground: 220 20% 98%;
-    --sidebar-accent: 230 20% 93%;
-    --sidebar-accent-foreground: 230 25% 18%;
-    --sidebar-border: 230 18% 88%;
-    --sidebar-ring: 250 84% 58%;
+    --sidebar-foreground: 220 60% 18%;
+    --sidebar-primary: 354 78% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 93%;
+    --sidebar-accent-foreground: 220 60% 18%;
+    --sidebar-border: 220 20% 88%;
+    --sidebar-ring: 354 78% 48%;
   }
 
   /* Dark theme */
@@ -79,18 +79,18 @@
     --popover: 230 22% 10%;
     --popover-foreground: 220 20% 96%;
 
-    --primary: 250 84% 64%;
-    --primary-foreground: 220 20% 98%;
-    --primary-glow: 260 90% 72%;
+    --primary: 354 80% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 354 88% 68%;
 
-    --secondary: 230 18% 16%;
+    --secondary: 220 25% 16%;
     --secondary-foreground: 220 20% 92%;
 
-    --muted: 230 18% 14%;
+    --muted: 220 25% 14%;
     --muted-foreground: 220 12% 62%;
 
-    --accent: 188 90% 55%;
-    --accent-foreground: 230 25% 10%;
+    --accent: 220 75% 60%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 75% 60%;
     --destructive-foreground: 220 20% 98%;
@@ -101,28 +101,28 @@
     --warning: 38 92% 58%;
     --warning-foreground: 230 25% 10%;
 
-    --border: 230 18% 18%;
-    --input: 230 18% 16%;
-    --ring: 250 84% 64%;
+    --border: 220 25% 18%;
+    --input: 220 25% 16%;
+    --ring: 354 80% 58%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(250 84% 64%), hsl(280 80% 60%));
-    --gradient-accent: linear-gradient(135deg, hsl(250 84% 64%), hsl(188 90% 55%));
-    --gradient-hero: radial-gradient(ellipse at top, hsl(250 60% 18% / 0.6), transparent 60%),
-                     radial-gradient(ellipse at bottom right, hsl(188 60% 18% / 0.4), transparent 60%);
-    --gradient-card: linear-gradient(135deg, hsl(230 22% 11%), hsl(230 22% 9%));
+    --gradient-primary: linear-gradient(135deg, hsl(354 80% 58%), hsl(354 88% 68%));
+    --gradient-accent: linear-gradient(135deg, hsl(354 80% 58%), hsl(220 75% 55%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(354 60% 18% / 0.6), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(220 60% 18% / 0.5), transparent 60%);
+    --gradient-card: linear-gradient(135deg, hsl(220 25% 11%), hsl(220 25% 9%));
 
-    --shadow-glow: 0 0 40px hsl(250 84% 64% / 0.3);
-    --shadow-card: 0 8px 32px hsl(230 50% 4% / 0.5);
-    --shadow-elegant: 0 20px 60px -20px hsl(250 84% 30% / 0.5);
+    --shadow-glow: 0 0 40px hsl(354 80% 58% / 0.3);
+    --shadow-card: 0 8px 32px hsl(220 50% 4% / 0.5);
+    --shadow-elegant: 0 20px 60px -20px hsl(354 80% 30% / 0.5);
 
-    --sidebar-background: 230 25% 6%;
+    --sidebar-background: 220 30% 6%;
     --sidebar-foreground: 220 20% 90%;
-    --sidebar-primary: 250 84% 64%;
-    --sidebar-primary-foreground: 220 20% 98%;
-    --sidebar-accent: 230 18% 14%;
+    --sidebar-primary: 354 80% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 25% 14%;
     --sidebar-accent-foreground: 220 20% 92%;
-    --sidebar-border: 230 18% 16%;
-    --sidebar-ring: 250 84% 64%;
+    --sidebar-border: 220 25% 16%;
+    --sidebar-ring: 354 80% 58%;
   }
 }
 

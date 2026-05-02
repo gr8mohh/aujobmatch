@@ -2,9 +2,10 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Brain, LayoutDashboard, FileSearch, History, LogOut } from "lucide-react";
+import { LayoutDashboard, FileSearch, History, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import auLogo from "@/assets/altinbas-logo.jpg";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
@@ -26,11 +27,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-border/50 backdrop-blur-xl bg-background/60 sticky top-0 z-50">
         <div className="container flex items-center justify-between h-16">
-          <Link to="/dashboard" className="flex items-center gap-2 font-display font-bold text-xl">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-glow">
-              <Brain className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <span className="text-gradient">ResumeIQ</span>
+          <Link to="/dashboard" className="flex items-center gap-3 font-display font-bold text-xl">
+            <img src={auLogo} alt="Altınbaş University" className="h-9 w-auto rounded" />
+            <span className="text-gradient">AU JobMatch</span>
           </Link>
           <nav className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (

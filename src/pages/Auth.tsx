@@ -6,8 +6,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Brain, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import auLogo from "@/assets/altinbas-logo.jpg";
 
 const schema = z.object({
   email: z.string().trim().email("Invalid email").max(255),
@@ -63,11 +64,9 @@ const Auth = () => {
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 font-display font-bold text-2xl mb-8">
-          <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-glow">
-            <Brain className="h-5 w-5 text-primary-foreground" />
-          </div>
-          <span className="text-gradient">ResumeIQ</span>
+        <Link to="/" className="flex items-center justify-center gap-3 font-display font-bold text-2xl mb-8">
+          <img src={auLogo} alt="Altınbaş University" className="h-10 w-auto rounded" />
+          <span className="text-gradient">AU JobMatch</span>
         </Link>
 
         <div className="bg-card-gradient border border-border rounded-2xl p-8 shadow-elegant">
