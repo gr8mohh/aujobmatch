@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { FileSearch, Sparkles, Target, ShieldCheck, ArrowRight, Info } from "lucide-react";
+import { FileSearch, Sparkles, Target, ShieldCheck, ArrowRight, Info, FileText, Calculator, Brain } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import auLogo from "@/assets/altinbas-logo.jpg";
@@ -24,16 +24,19 @@ const features = [
 const steps = [
   {
     n: "1",
+    icon: FileText,
     title: "Text Extraction",
     desc: "Resume and job description are parsed and tokenized, stopwords removed.",
   },
   {
     n: "2",
+    icon: Calculator,
     title: "NLP Scoring",
     desc: "Term-frequency vectors are built and cosine similarity is computed.",
   },
   {
     n: "3",
+    icon: Brain,
     title: "LLM Analysis",
     desc: "An LLM evaluates semantic fit, strengths, missing skills, and generates feedback.",
   },
@@ -101,29 +104,73 @@ const Landing = () => {
       </section>
 
       {/* How It Works */}
-      <section className="container pb-24">
-        <div className="text-center mb-10">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">How It Works</h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            From raw text to actionable feedback in three steps.
+      <section
+        className="container pb-24"
+        aria-labelledby="how-it-works-heading"
+      >
+        <div className="text-center mb-12 md:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-xs font-medium text-accent mb-4">
+            <Sparkles className="h-3 w-3" aria-hidden="true" /> The Process
+          </div>
+          <h2
+            id="how-it-works-heading"
+            className="font-display text-3xl md:text-5xl font-bold mb-4 tracking-tight"
+          >
+            How It <span className="text-gradient">Works</span>
+          </h2>
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            From raw text to actionable feedback in three transparent steps.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
-          {steps.map((s) => (
-            <div
-              key={s.n}
-              className="relative bg-card-gradient border border-border/60 rounded-xl p-6 shadow-card-soft"
-            >
-              <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground font-display font-bold flex items-center justify-center mb-4">
-                {s.n}
-              </div>
-              <h3 className="font-display font-semibold mb-2">
-                Step {s.n} — {s.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-            </div>
-          ))}
-        </div>
+
+        <ol
+          className="grid gap-6 sm:gap-5 md:grid-cols-3 md:gap-6 relative"
+          role="list"
+        >
+          {steps.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <li
+                key={s.n}
+                className="group relative bg-card-gradient border border-border/60 rounded-2xl p-6 md:p-7 shadow-card-soft hover:border-primary/40 hover:shadow-elegant transition-all duration-300 focus-within:border-primary/50"
+              >
+                {/* Step number badge */}
+                <div className="flex items-center justify-between mb-5">
+                  <div
+                    className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground flex items-center justify-center shadow-glow"
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span
+                    className="font-display text-4xl md:text-5xl font-bold text-muted-foreground/20 leading-none select-none"
+                    aria-hidden="true"
+                  >
+                    0{s.n}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-lg md:text-xl font-semibold mb-2 tracking-tight">
+                  <span className="sr-only">Step {s.n}: </span>
+                  {s.title}
+                </h3>
+                <p className="text-sm md:text-[15px] text-muted-foreground leading-relaxed">
+                  {s.desc}
+                </p>
+
+                {/* Connector arrow (desktop only, between cards) */}
+                {i < steps.length - 1 && (
+                  <div
+                    className="hidden md:flex absolute top-1/2 -right-4 -translate-y-1/2 z-10 h-8 w-8 rounded-full bg-background border border-border/60 items-center justify-center text-muted-foreground"
+                    aria-hidden="true"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       <footer className="container py-6 mt-auto border-t border-border/50 text-center text-sm text-muted-foreground">
