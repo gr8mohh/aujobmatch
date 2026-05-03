@@ -1,31 +1,92 @@
-## Goal
-Add a light/dark mode toggle to the app and remove the footer text "Built for graduation project · ResumeIQ" from the landing page.
+## Plan: Documentation overhaul + downloadable source bundle
 
-## Changes
+I'll produce comprehensive project documentation, add a `.env` template, refresh the README with setup + deployment instructions, and package everything into a fresh downloadable zip.
 
-### 1. Add a light theme to the design system
-- `src/index.css`: add a `.light` (or `:root` light variant) block with HSL tokens mirroring the existing dark palette — light background/card/popover, darker foreground, adjusted borders, muted, sidebar tokens. Keep primary indigo and accent cyan but tuned for contrast on light surfaces. Remove the fixed `background-image: var(--gradient-hero)` from `body` or scope it so it works on both themes (use a lighter radial gradient for light mode).
-- Tailwind already has `darkMode: ["class"]` configured, so toggling the `dark` class on `<html>` will switch tokens. We'll invert the convention: define tokens under `:root` as light (default) and under `.dark` as the current dark values — this matches Tailwind's `darkMode: "class"` expectation.
+### 1. Create `METHODOLOGY.md`
+A single document explaining how AU JobMatch works end-to-end:
+- **Text extraction**: PDF parsing via `pdfjs-dist` in the browser (`src/lib/pdfParser.ts`); plain-text fallback.
+- **Tokenization & cleanup**: lowercase, regex strip non-alphanumerics, stopword removal (curated list in the edge function).
+- **Cosine similarity (NLP scoring)**: term-frequency vectors built per document, cosine formula `dot(A,B) / (|A|·|B|)` returns 0–1, scaled to a 0–100 cosine score.
+- **Skill matching**: curated `SKILL_KEYWORDS` dictionary; matched vs missing skills extracted from both texts.
+- **ATS check**: heuristic scoring for length, presence of Experience/Education/Skills sections, email and phone detection — each missing item deducts points.
+- **LLM analysis**: Lovable AI Gateway (`google/gemini-2.5-flash`) called with a forced tool call (`submit_analysis`) returning `summary`, `strengths`, `improvements`, `overall_match_score`.
+- **Final score blend**: `match = 0.40 × cosine + 0.45 × LLM + 0.15 × ATS`.
+- **Persistence**: results stored in `analyses` table linked to the user and resume.
 
-### 2. Theme provider + persistence
-- Create `src/components/ThemeProvider.tsx`: small context that reads/writes `localStorage` key `resumeiq-theme` (`"light" | "dark" | "system"`), applies the `dark` class to `document.documentElement`, and listens to system preference when set to `system`. Default = `system`.
-- Wrap the app in `src/App.tsx` with `<ThemeProvider defaultTheme="dark">` so existing users keep the current dark look unless they toggle.
+### 2. Create `ARCHITECTURE.md`
+Stack + data-flow overview with an ASCII diagram:
 
-### 3. Toggle UI
-- Create `src/components/ThemeToggle.tsx`: an icon button using `lucide-react` `Sun` / `Moon`, calling the provider to switch between light and dark. Use the existing `Button` component (`variant="ghost" size="icon"`).
-- Place the toggle in:
-  - `src/components/AppLayout.tsx` header, just before the email/logout area (visible on all authenticated pages).
-  - `src/pages/Landing.tsx` header, next to the "Sign in" button (visible to logged-out visitors).
-  - Optionally `src/pages/Auth.tsx` header area for consistency.
+```text
+[ React + Vite + Tailwind + shadcn/ui ]   ← Frontend (src/)
+            │  uploads resume + JD
+            ▼
+[ Supabase Auth + Postgres (RLS) ]        ← Lovable Cloud
+            │  invokes
+            ▼
+[ Edge Function: analyze-resume (Deno) ]  ← supabase/functions/
+            │  cosine + ATS locally
+            │  calls
+            ▼
+[ Lovable AI Gateway → Gemini 2.5 Flash ] ← LLM scoring
+            │  structured tool call
+            ▼
+[ analyses table ]  →  AnalysisDetail.tsx  (charts, ScoreRing)
+```
 
-### 4. Remove footer text
-- `src/pages/Landing.tsx`: delete the `<footer>` containing "Built for graduation project · ResumeIQ" (or remove just the text and keep an empty spacer — recommend removing the whole footer for a cleaner look).
+Tooling table covers: React 18, Vite 5, TypeScript, Tailwind, shadcn/ui, framer-motion, lucide-react, react-router, @supabase/supabase-js, pdfjs-dist, Deno edge runtime, Lovable AI Gateway.
 
-## Technical notes
-- No new dependencies needed (`lucide-react` already used).
-- Existing components use semantic tokens (`bg-background`, `text-foreground`, `border-border`, etc.), so they will adapt automatically once light tokens are defined. We'll spot-check pages with strong custom gradients (Landing hero, ScoreRing, gradient buttons) to ensure contrast in light mode and tweak token values if needed.
-- No backend, auth, or data changes.
+### 3. Add `.env.example`
+Template with the three Vite vars (no real secrets):
+```
+VITE_SUPABASE_PROJECT_ID="your-project-id"
+VITE_SUPABASE_PUBLISHABLE_KEY="your-anon-key"
+VITE_SUPABASE_URL="https://your-project.supabase.co"
+```
+Plus a note that `LOVABLE_API_KEY` is set as a backend secret (not in `.env`).
 
-## Out of scope
-- Per-user theme preference stored in the database (localStorage only).
-- Redesigning components beyond what's needed for light-mode contrast.
+### 4. Rewrite `README.md`
+Sections:
+- Project intro (AU JobMatch, Altınbaş University)
+- Features
+- Tech stack (link to `ARCHITECTURE.md`)
+- Methodology (link to `METHODOLOGY.md`)
+- Local setup: prerequisites (Node 18+, bun or npm), clone, copy `.env.example` → `.env`, `bun install`, `bun run dev`
+- Backend setup notes: Lovable Cloud is auto-provisioned; edge function deploys automatically; required secret `LOVABLE_API_KEY`
+- Build: `bun run build`
+- Deployment to Vercel and Netlify (both free tiers — see step 5)
+- Project structure tree
+- License / academic note
+
+### 5. Deployment instructions (inside README)
+**Vercel (recommended, free Hobby plan):**
+1. Push the repo to GitHub.
+2. Import project at vercel.com → "New Project" → select repo.
+3. Framework preset auto-detects **Vite**. Build command `bun run build` (or `npm run build`), output dir `dist`.
+4. Add env vars from `.env.example` in Vercel → Settings → Environment Variables.
+5. Deploy. Add an SPA rewrite via `vercel.json` so React Router deep links work:
+   ```json
+   { "rewrites": [{ "source": "/(.*)", "destination": "/" }] }
+   ```
+
+**Netlify (also free):**
+1. Push to GitHub → "Add new site" → Import.
+2. Build command `npm run build`, publish dir `dist`.
+3. Add env vars in Site settings → Environment.
+4. Add `public/_redirects` with `/* /index.html 200` for SPA routing.
+
+Both options keep the Lovable Cloud backend (database + edge functions) running on Lovable — only the frontend is rehosted.
+
+### 6. Package the source
+- Run `zip -r /mnt/documents/au-jobmatch-source-v2.zip . -x 'node_modules/*' '.git/*' '.lovable/*' 'dist/*' 'bun.lockb'`
+- Emit a `<lov-artifact>` tag so you can download it.
+
+### Files that will be created/edited
+- create `METHODOLOGY.md`
+- create `ARCHITECTURE.md`
+- create `.env.example`
+- create `vercel.json`
+- create `public/_redirects`
+- rewrite `README.md`
+- produce `/mnt/documents/au-jobmatch-source-v2.zip`
+
+No application code (components, edge function, schema) will be modified.
