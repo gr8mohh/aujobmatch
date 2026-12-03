@@ -3,11 +3,13 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { ScoreRing } from "@/components/ScoreRing";
+import { CvOptimizer } from "@/components/CvOptimizer";
 import { ArrowLeft, CheckCircle2, AlertCircle, TrendingUp, ShieldAlert, Trash2, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
 interface Analysis {
   id: string;
+  resume_id: string;
   job_title: string;
   job_description: string;
   match_score: number;
@@ -20,6 +22,7 @@ interface Analysis {
   ats_issues: string[];
   summary: string;
   created_at: string;
+  resumes?: { content: string; filename: string } | null;
 }
 
 const AnalysisDetail = () => {
@@ -31,7 +34,11 @@ const AnalysisDetail = () => {
   useEffect(() => {
     if (!id) return;
     (async () => {
-      const { data, error } = await supabase.from("analyses").select("*").eq("id", id).single();
+      const { data, error } = await supabase
+        .from("analyses")
+        .select("*, resumes(content, filename)")
+        .eq("id", id)
+        .single();
       if (error) toast.error("Could not load analysis");
       else setA(data as any);
       setLoading(false);
@@ -73,6 +80,17 @@ const AnalysisDetail = () => {
           </div>
         </div>
       </div>
+
+      {a.resumes?.content && (
+        <CvOptimizer
+          resumeText={a.resumes.content}
+          resumeFilename={a.resumes.filename}
+          jobTitle={a.job_title}
+          jobDescription={a.job_description}
+          missingSkills={a.missing_skills}
+          atsIssues={a.ats_issues}
+        />
+      )}
 
       <div className="grid md:grid-cols-2 gap-6">
         <Card title="Matched skills" icon={CheckCircle2} tone="success">
